@@ -380,3 +380,20 @@ img { max-width: 100%; }
     .suggest-tag { display: inline-block; margin: 4px 4px 0 0; }
     .stats-row { gap: 18px; }
 }
+
+/* ===== MOBILE CARDS + TAP TARGETS (2026-12-22 audit) ===== */
+.insights-box, .insight-item { overflow-wrap: break-word; }
+@media (max-width: 768px) {
+    body .salary-card, body .scanner-card, body .interview-card,
+    body .projects-card, body .setup-card { padding: 22px 18px; }
+    body .auth-card { padding: 28px 20px; margin: 16px; }
+    body .dash-card { padding: 20px 16px; }
+    body .stat-card { padding: 16px 8px; }
+    body .welcome-banner { padding: 20px; }
+    .section-title { font-size: 1.7rem; }
+    .suggest-tag { padding: 8px 14px; }
+}
+@media (max-width: 576px) {
+    body .range-row { flex-wrap: wrap; }
+    body .range-label { width: auto; flex: 1 1 100%; }
+}
