@@ -543,7 +543,7 @@ SALARY_TIPS:
 - Tip 2
 - Tip 3
 
-Keep data realistic for 2024-2025 Indian market.
+Keep data realistic for the current Indian market. These are estimates, not live or official figures.
 """
 
     try:
