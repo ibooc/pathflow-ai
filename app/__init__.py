@@ -1,3 +1,4 @@
+import os
 from flask import Flask
 from flask_bcrypt import Bcrypt
 from flask_login import LoginManager
@@ -11,8 +12,15 @@ limiter = Limiter(key_func=get_remote_address)
 
 def create_app():
     app = Flask(__name__)
-    app.config['SECRET_KEY'] = 'pathflow-secret-2024'
-    app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///pathflow.db'
+    # Secret key Render ki private settings (environment variable) se aayegi,
+    # code mein kabhi nahi likhni.
+    app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'dev-only-change-me')
+    # Production mein DATABASE_URL (PostgreSQL) use hoga,
+    # warna local SQLite chalega.
+    db_url = os.environ.get('DATABASE_URL', 'sqlite:///pathflow.db')
+    if db_url.startswith('postgres://'):
+        db_url = db_url.replace('postgres://', 'postgresql://', 1)
+    app.config['SQLALCHEMY_DATABASE_URI'] = db_url
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
     db.init_app(app)
