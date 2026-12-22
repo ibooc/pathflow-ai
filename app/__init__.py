@@ -1,6 +1,6 @@
 import os
 import re
-from flask import Flask
+from flask import Flask, request
 from flask_bcrypt import Bcrypt
 from flask_login import LoginManager
 from flask_limiter import Limiter
@@ -50,6 +50,8 @@ def create_app():
         @app.after_request
         def add_analytics(response):
             if response.mimetype != 'text/html' or response.direct_passthrough:
+                return response
+            if request.path in ('/dashboard', '/login', '/register', '/setup'):
                 return response
             html = response.get_data(as_text=True)
             if '</body>' not in html or 'pathflow-analytics' in html:
