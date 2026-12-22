@@ -561,3 +561,25 @@ def too_many_requests(e):
 @main.app_errorhandler(404)
 def not_found(e):
     return render_template('404.html'), 404
+@main.route('/privacy')
+def privacy():
+    return render_template('privacy.html')
+
+@main.route('/terms')
+def terms():
+    return render_template('terms.html')
+
+@main.route('/contact')
+def contact():
+    return render_template('contact.html')
+
+@main.route('/robots.txt')
+def robots():
+    return Response("User-agent: *\nAllow: /\nSitemap: https://pathflow.in/sitemap.xml\n", mimetype='text/plain')
+
+@main.route('/sitemap.xml')
+def sitemap():
+    pages = ['', 'resume-scanner', 'interview', 'projects', 'salary', 'privacy', 'terms', 'contact']
+    urls = ''.join(f"<url><loc>https://pathflow.in/{p}</loc></url>" for p in pages)
+    xml = f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>'
+    return Response(xml, mimetype='application/xml')
