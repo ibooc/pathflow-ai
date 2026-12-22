@@ -359,3 +359,24 @@ body {
     box-shadow: 0 8px 20px rgba(102,126,234,0.4);
     color: white !important;
 }
+
+/* ===== MOBILE SAFETY (2026-12-22) ===== */
+img { max-width: 100%; }
+.result-box, .feature-desc, .hero-subtitle { overflow-wrap: break-word; }
+@media (max-width: 991.98px) {
+    .navbar-collapse {
+        background: rgba(10, 10, 26, 0.97);
+        border-radius: 16px;
+        padding: 12px 16px;
+        margin-top: 10px;
+    }
+    .navbar-nav .nav-link { padding: 10px 4px; }
+}
+@media (max-width: 768px) {
+    .hero-section { padding-top: 110px; }
+    .hero-subtitle { font-size: 1rem; }
+    .btn-primary-custom, .btn-outline-custom { padding: 12px 22px; }
+    input, textarea, select { font-size: 16px !important; }
+    .suggest-tag { display: inline-block; margin: 4px 4px 0 0; }
+    .stats-row { gap: 18px; }
+}
