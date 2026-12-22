@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard — PathFlow AI</title>
+    <meta name="robots" content="noindex, nofollow">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
@@ -114,7 +115,7 @@
             margin: 0 auto 16px;
         }
         .score-number { font-size: 1.8rem; font-weight: 800; color: white; line-height: 1; }
-        .score-label { font-size: 0.65rem; color: rgba(255,255,255,0.8); }
+        .score-label { font-size: 0.75rem; color: rgba(255,255,255,0.8); }
         .insight-section { margin-bottom: 20px; }
         .insight-title {
             color: #a78bfa; font-weight: 700; font-size: 0.9rem;
@@ -177,7 +178,10 @@
     style="height: 50px; width: 50px; margin-left: auto; vertical-align: middle;">
     <strong style="font-weight: 1500; margin-right: 8px;">PathFlow.in</strong>
 </a>
-            <div class="collapse navbar-collapse">
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
                 <ul class="navbar-nav ms-auto gap-2">
                     <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
                     <li class="nav-item"><a class="nav-link" href="/resume-scanner">Resume Scanner</a></li>
